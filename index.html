@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เที่ยวไหนมา</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fff8fb">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="เที่ยวไหนมา">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="claude:search" content="สมุดบันทึกการท่องเที่ยวส่วนตัวโทนพาสเทลน่ารักแบบโพสต์อินสตาแกรม บันทึกที่พัก ที่เที่ยว อาหารคาว และของหวานที่เคยไป พร้อมแท็ก พร้อมรูปและวิดีโอ คะแนนดาว ตัวเลือกไปซ้ำหรือไม่ไปซ้ำ ปักหมุดและค้นหาตามจังหวัด A cute pastel personal travel journal that looks like a photo feed.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sweet, light, playful personal scrapbook that still works like a polished app
+   IDEA: an Instagram-style profile of places you've been, every visit a post with photos or clips
+   PICTURE: the photo grid/feed itself; cute faced icons per category inside pastel story rings
+   COLOUR+TYPE: pastel only (one palette, any theme): blush ground, peach/pink/lilac/mint ring, plum ink; Mali + IBM Plex Sans Thai Looped
+   LAYOUT: one centred 640px column: profile, highlights, tools, grid; sheets slide up for posting */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff8fb;--ink:#3f3552;--mute:#7c7290;--line:#f2dfea;--soft:#fdeff5;--card:#fff;--acc:#ffc2d6;--accd:#b8336a;--sun:#ffb938;--ring:linear-gradient(135deg,#ffd59e,#ffb3c7 35%,#c9b8ff 70%,#a8e6cf);--yes:#23885a;--no:#d2475f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(60vmax 40vmax at 100% 0,#ffe3ee,transparent 70%) fixed,radial-gradient(50vmax 40vmax at 0 100%,#e7f7ee,transparent 70%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai Looped","IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.t{font-family:Mali,"IBM Plex Sans Thai Looped",sans-serif;line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #c9b8ff;outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.btn{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 18px;font-weight:600}
+.btn.p{background:var(--acc);border-color:#ffadc8;color:#6b1d40;box-shadow:0 3px 0 #ffadc8}
+.btn.p:active{translate:0 2px;box-shadow:0 1px 0 #ffadc8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:5;background:#fff8fbe6;backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.logo{font:700 22px Mali,sans-serif;flex:1;display:flex;align-items:center;gap:8px}
+.logo svg{width:34px;height:34px}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:22px 0 8px}
+.ava{width:92px;height:92px;border-radius:50%;padding:4px;background:var(--ring)}
+.ava div{width:100%;height:100%;border-radius:50%;background:#fff;display:grid;place-items:center;border:3px solid #fff}
+.ava svg{width:62px;height:62px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.stats b{display:block;font:700 23px Mali,sans-serif}
+.stats span{font-size:13px;color:var(--mute)}
+.bio{margin:6px 0 0;color:var(--mute);font-size:15px}
+.sync{font-size:13px;color:var(--mute);margin:4px 0 0}
+.hl{display:flex;gap:8px;justify-content:space-between;overflow-x:auto;padding:16px 0 12px;scrollbar-width:none}
+.hl button{flex:none;border:0;background:none;padding:0;width:66px;display:grid;justify-items:center;gap:6px;font-size:13px}
+.hl .r{width:62px;height:62px;border-radius:50%;padding:3px;background:var(--line)}
+.hl button[aria-pressed=true] .r{background:var(--ring)}
+.hl .r i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:var(--c,var(--soft));font-style:normal}
+.hl .r svg{width:36px;height:36px}
+.hl button:hover .r svg{animation:wig .5s}
+@keyframes wig{30%{rotate:-8deg}60%{rotate:6deg}}
+.hl small{color:var(--mute);font-size:12px;margin-top:-6px}
+.tagrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 0 14px;align-items:center}
+.tagrow:empty{display:none}
+.tlb{flex:none;font-size:13px;color:var(--mute)}
+.tagrow button{flex:none;min-height:38px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 14px;font-size:14px;white-space:nowrap}
+.tagrow button b{font-weight:600;color:var(--accd);margin-left:2px}
+.tagrow button[aria-pressed=true]{background:#ffe0ea;border-color:#ffadc8;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tg{border:0;background:#f3eeff;color:#5b4bc4;border-radius:999px;padding:3px 11px;font-size:14px;font-weight:500;min-height:30px;line-height:24px}
+button.tg:hover{background:#e7e0ff}
+.tpick{display:flex;flex-wrap:wrap;gap:8px}
+.tpick button{min-height:38px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 13px;font-size:14px}
+.tpick button[aria-pressed=true]{background:#e7e0ff;border-color:#c9b8ff;color:#4a3aa8;font-weight:600}
+.tadd{display:flex;gap:8px}.tadd .in{flex:1}
+</style>
+<header class="top"><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 36 36"><path d="M18 3C11 3 6 8.3 6 14.8 6 23.4 18 33 18 33s12-9.6 12-18.2C30 8.3 25 3 18 3z" fill="#ffb3c7"/><circle cx="14" cy="14" r="1.7" fill="#3f3552"/><circle cx="22" cy="14" r="1.7" fill="#3f3552"/><path d="M15.5 18q2.5 2.2 5 0" fill="none" stroke="#3f3552" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="11" cy="17.5" rx="2" ry="1.2" fill="#ff86a8"/><ellipse cx="25" cy="17.5" rx="2" ry="1.2" fill="#ff86a8"/></svg>เที่ยวไหนมา</div>
+  <button class="btn p" id="newBtn" aria-label="บันทึกสถานที่ใหม่">+ โพสต์</button>
+</div></header>
+
+<main class="wrap">
+  <section class="prof">
+    <div class="ava"><div><svg viewBox="0 0 64 64"><rect x="24" y="8" width="16" height="9" rx="4" fill="none" stroke="#a48be8" stroke-width="3"/><rect x="10" y="15" width="44" height="38" rx="10" fill="#c9b8ff"/><rect x="10" y="30" width="44" height="5" fill="#b3a0f5"/><circle cx="24" cy="25" r="2.2" fill="#3f3552"/><circle cx="40" cy="25" r="2.2" fill="#3f3552"/><path d="M29 28.5q3 2.6 6 0" fill="none" stroke="#3f3552" stroke-width="2" stroke-linecap="round"/><ellipse cx="19" cy="28.5" rx="2.6" ry="1.5" fill="#ff9fbd"/><ellipse cx="45" cy="28.5" rx="2.6" ry="1.5" fill="#ff9fbd"/><circle cx="20" cy="44" r="4" fill="#ffd59e"/><path d="M38 41l2 4 4.5.6-3.3 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.3-3 4.5-.6z" fill="#a8e6cf"/><rect x="16" y="53" width="6" height="4" rx="2" fill="#a48be8"/><rect x="42" y="53" width="6" height="4" rx="2" fill="#a48be8"/></svg></div></div>
+    <div class="stats"><div><b id="sPosts">0</b><span>ที่ที่ไปมา</span></div><div><b id="sAvg">–</b><span>คะแนนเฉลี่ย</span></div><div><b id="sRev">–</b><span>อยากไปซ้ำ</span></div></div>
+  </section>
+  <p class="bio">สมุดเที่ยวส่วนตัว — ที่พัก ที่เที่ยว อาหารคาว ของหวาน ที่เคยไป ให้คะแนนและจดว่าจะกลับไปอีกไหม</p>
+  <p class="sync" id="sync">กำลังโหลด…</p>
+  <style>.bk{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.bk .btn{min-height:38px;font-size:14px;padding:0 14px}.bk label{cursor:pointer;display:inline-flex;align-items:center}.bk input{display:none}</style>
+  <div class="bk"><button class="btn" id="bkOut" type="button">⤓ สำรองข้อมูล</button><label class="btn" for="bkIn">⤒ นำเข้าไฟล์สำรอง</label><input type="file" id="bkIn" accept=".json,application/json"><button class="btn" id="inst" type="button" hidden>＋ ติดตั้งแอป</button></div>
+  <nav class="hl" id="hl" aria-label="หมวดหมู่"></nav>
+  <div class="tagrow" id="tagRow" aria-label="แท็ก"></div>
+</main>
+
+<style>
+.tools{display:grid;gap:10px;border-top:1.5px dashed var(--line);padding:12px 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search,.in{width:100%;min-height:46px;border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:10px 14px;font-size:16px}
+.search{flex:1 1 200px;width:auto}
+.search:focus,.in:focus{border-color:#ffadc8;outline:none;box-shadow:0 0 0 4px #ffe0ea}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;min-height:38px;padding:0 13px;border-radius:999px;font-size:14px;color:var(--mute);font-weight:500}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #e9c6d6}
+.sel{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font-size:15px}
+.views{margin-left:auto}
+.views svg{width:20px;height:20px;vertical-align:middle}
+.grow{flex:1 1 160px}
+.cb{position:relative}
+.cb .in{padding-right:44px}
+.cbx{position:absolute;right:4px;top:50%;translate:0 -50%;width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:20px;line-height:1}
+.cbl{position:absolute;z-index:8;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #c98aa63a;max-height:260px;overflow:auto;display:none}
+.cbl.on{display:block}
+.cbl li{padding:10px 12px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.cbl li small{color:var(--mute);white-space:nowrap}
+.cbl li[aria-selected=true],.cbl li:hover{background:var(--soft)}
+.cbl .none{color:var(--mute);cursor:default}
+.pv{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.pv:empty{display:none}
+.pv button{flex:none;min-height:36px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pv button b{font-weight:600;color:var(--accd)}
+.pv button[aria-pressed=true]{background:#e7e0ff;border-color:#c9b8ff}
+.pv svg,.where svg{width:15px;height:15px;flex:none;color:#ff86a8}
+.pvs:empty{display:none}
+.pvs{border-radius:20px;padding:14px 16px;background:var(--ring);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pvs h3{font-size:22px}
+.pvs p{margin:2px 0 0;font-size:14px}
+.pvs button{margin-left:auto;min-height:40px;border-radius:999px;border:0;background:#ffffffb0;padding:0 14px;font-weight:600}
+</style>
+<section class="wrap tools">
+  <div class="row"><input class="search" id="q" type="search" placeholder="ค้นหาชื่อร้าน จังหวัด ย่าน เมนู…" aria-label="ค้นหา"></div>
+  <div class="row">
+    <select class="sel grow" id="tCat" aria-label="หมวดหมู่"></select>
+    <div class="cb grow" id="tProvBox"><input class="in" id="tProv" placeholder="พิมพ์หาจังหวัดที่เคยไป…" autocomplete="off" aria-label="ค้นหาจังหวัด"><button class="cbx" type="button" aria-label="ล้างจังหวัด" hidden>×</button><ul class="cbl" role="listbox"></ul></div>
+  </div>
+  <div class="pv" id="pv" aria-label="จังหวัดที่เคยไป"></div>
+  <div class="pvs" id="pvSum" aria-live="polite"></div>
+  <div class="row">
+    <div class="seg" id="rev" role="group" aria-label="ไปซ้ำไหม">
+      <button data-v="all" aria-pressed="true">ทั้งหมด</button><button data-v="yes" aria-pressed="false">ไปซ้ำ</button><button data-v="no" aria-pressed="false">ไม่ไปซ้ำ</button>
+    </div>
+    <select class="sel" id="sort" aria-label="เรียงตาม"><option value="new">ล่าสุด</option><option value="old">เก่าสุด</option><option value="top">คะแนนสูงสุด</option><option value="low">คะแนนต่ำสุด</option><option value="tag">แยกตามแท็ก</option><option value="cat">แยกตามหมวด</option><option value="prov">แยกตามจังหวัด</option></select>
+    <div class="seg views" id="views" role="group" aria-label="มุมมอง">
+      <button data-v="grid" aria-pressed="true" aria-label="ตารางรูป"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="11" y="2" width="7" height="7" rx="2"/><rect x="2" y="11" width="7" height="7" rx="2"/><rect x="11" y="11" width="7" height="7" rx="2"/></svg></button>
+      <button data-v="feed" aria-pressed="false" aria-label="ฟีด"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="2" width="14" height="10" rx="2.5"/><rect x="3" y="14" width="14" height="2" rx="1"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-bottom:60px}
+.tile{position:relative;aspect-ratio:1;border:0;padding:0;overflow:hidden;background:var(--soft);border-radius:14px}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(160deg,#fff,var(--c));color:var(--d);text-align:center;padding:8px}
+.ph svg{width:46%;height:46%}
+.ph span{font:600 13px Mali,sans-serif;line-height:1.25;display:block;margin-top:4px;color:var(--ink)}
+.tile .ov{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;padding:16px 7px 6px;background:linear-gradient(transparent,#3f355299);color:#fff;font-size:12px;font-weight:600}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid #fff}
+.badge-tl{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#ffffffd9;display:grid;place-items:center;color:var(--ink)}
+.badge-tl svg{width:12px;height:12px}
+.feed{display:grid;gap:24px;padding-bottom:60px}
+.empty{text-align:center;padding:24px 12px;border:2px dashed var(--line);border-radius:24px;margin-bottom:24px;background:#fff}
+.empty svg{width:110px;height:110px}
+.empty h2{font-size:22px;margin:6px 0}
+.empty p{color:var(--mute);margin:0 0 14px}
+.sample{font-size:13px;color:var(--mute);margin:0 0 10px}
+.gh{grid-column:1/-1;display:flex;align-items:center;gap:8px;font:600 17px Mali,sans-serif;padding:14px 2px 4px}
+.gh small{font:500 13px "IBM Plex Sans Thai Looped",sans-serif;color:var(--mute)}
+.gh i{width:14px;height:14px;border-radius:50%;background:var(--c,var(--acc));border:2px solid var(--d,#ffadc8)}
+</style>
+<section class="wrap"><div id="list" class="grid" aria-live="polite"></div></section>
+
+<style>
+.post{border:1.5px solid var(--line);border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 6px 18px #e9c6d633}
+.ph-h{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ci{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--c)}
+.ci svg{width:30px;height:30px}
+.ph-h .t{font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.ph-h small{display:block;color:var(--mute);font-size:13px}
+.more{margin-left:auto;display:flex;gap:2px}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.ib:hover{background:var(--soft)}
+.ib svg{width:20px;height:20px}
+.car{position:relative;background:var(--soft)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5}
+.track>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;height:100%}
+.track img{width:100%;height:100%;object-fit:cover;display:block}
+.track video{width:100%;height:100%;object-fit:contain;display:block;background:#2b2438}
+.nav{position:absolute;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:50%;border:0;background:#fffe;color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 8px #3f355233;font-size:20px}
+.nav.l{left:8px}.nav.r{right:8px}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:#fff9}.dots i.on{background:#ffb3c7}
+.cnt{position:absolute;top:10px;right:10px;background:#3f3552b3;color:#fff;font-size:12px;padding:2px 9px;border-radius:20px}
+.pb{padding:12px 14px 16px;display:grid;gap:8px}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stars{display:inline-flex;gap:2px;color:var(--sun)}
+.stars svg{width:21px;height:21px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.badge.yes{color:var(--yes);background:#dbf5e4}
+.badge.no{color:var(--no);background:#ffe0e6}
+.cost{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
+.where{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.where a{color:var(--accd);font-weight:600;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.where a:hover{text-decoration:underline}
+.hlt{font-size:15px}.hlt b{font-weight:600}
+.cap{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+
+<style>
+.ovl{position:fixed;inset:0;z-index:20;background:#3f355266;display:none;align-items:flex-end;justify-content:center}
+.ovl.on{display:flex}
+#confirm{z-index:25}
+.sheet{background:var(--bg);width:100%;max-width:600px;max-height:94vh;overflow:auto;border-radius:28px 28px 0 0;padding:6px 18px 24px;animation:up .28s ease-out}
+@media(min-width:700px){.ovl{align-items:center}.sheet{border-radius:28px}}
+@keyframes up{from{transform:translateY(40px);opacity:.3}}
+.sh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:3}
+.sh h2{font-size:21px}
+.f{display:grid;gap:6px;margin-top:14px}
+.f>label,.f>.lb{font-weight:600;font-size:15px}
+textarea.in{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cats button{border:2px solid var(--line);background:#fff;border-radius:18px;min-height:78px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:600}
+.cats button svg{width:34px;height:34px}
+.cats button[aria-pressed=true]{border-color:var(--d);background:var(--c)}
+.rate{display:flex;gap:4px}
+.rate button{border:0;background:none;width:44px;height:44px;padding:4px;color:#f3dbe6}
+.rate button.on{color:var(--sun)}
+.rate svg{width:100%;height:100%}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.rv button{min-height:56px;border-radius:18px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:15px}
+.rv button[data-v=yes][aria-pressed=true]{border-color:#8fd4a8;color:var(--yes);background:#e5f8ec}
+.rv button[data-v=no][aria-pressed=true]{border-color:#ffa9b9;color:var(--no);background:#ffeaee}
+.pics{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.pic{position:relative;flex:none;width:92px;height:92px;border-radius:16px;overflow:hidden;background:var(--soft)}
+.pic img,.pic video{width:100%;height:100%;object-fit:cover}
+.pic button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:#3f3552cc;color:#fff;font-size:15px;line-height:1}
+.pic .vt{position:absolute;left:5px;bottom:5px;background:#3f3552cc;color:#fff;font-size:11px;border-radius:8px;padding:0 6px}
+.add{flex:none;width:92px;height:92px;border-radius:16px;border:2px dashed #ffc2d6;display:grid;place-items:center;color:var(--accd);font-size:13px;text-align:center;cursor:pointer;background:#fff;padding:4px}
+.add input{display:none}
+.hint{font-size:13px;color:var(--mute)}
+.err{color:var(--no);font-size:14px;min-height:1em;margin:10px 0 0}
+.acts{display:flex;gap:10px;margin-top:18px}.acts .btn{flex:1}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.cf{max-width:380px;border-radius:28px;margin:auto;padding:22px}
+.cf p{color:var(--mute)}
+</style>
+
+<div class="ovl" id="compose" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+ <form class="sheet" id="form" novalidate>
+  <div class="sh"><h2 id="cTitle">บันทึกที่เที่ยวใหม่</h2><button type="button" class="ib" data-cclose aria-label="ปิด"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+  <div class="f"><span class="lb">รูปและวิดีโอ</span><div class="pics" id="pics"></div><span class="hint" id="upHint">เลือกได้หลายไฟล์ รวม 10 ชิ้น · วิดีโอไฟล์ละไม่เกิน 32 MB</span></div>
+  <div class="f"><span class="lb">หมวด</span><div class="cats" id="fCat"></div></div>
+  <div class="f"><span class="lb">แท็ก <span class="hint">(เลือกได้หลายอัน สูงสุด 8)</span></span><div class="tpick" id="fTags"></div><div class="tadd"><input class="in" id="fTagIn" maxlength="20" placeholder="พิมพ์แท็กเอง เช่น ริมน้ำ" aria-label="แท็กใหม่"><button type="button" class="btn" id="tAddBtn">+ เพิ่ม</button></div></div>
+  <div class="f"><label for="fName">ชื่อสถานที่</label><input class="in" id="fName" required maxlength="120" placeholder="เช่น Slow Bar Coffee"></div>
+  <div class="two">
+   <div class="f"><label for="fProv">จังหวัด</label><div class="cb" id="fProvBox"><input class="in" id="fProv" placeholder="พิมพ์ เช่น เชียง…" autocomplete="off"><button class="cbx" type="button" aria-label="ล้างจังหวัด" hidden>×</button><ul class="cbl" role="listbox"></ul></div></div>
+   <div class="f"><label for="fDate">วันที่ไป</label><input class="in" id="fDate" type="date"></div>
+  </div>
+  <div class="f"><label for="fLoc">ย่าน / อำเภอ / ที่อยู่</label><input class="in" id="fLoc" maxlength="160" placeholder="เช่น นิมมานซอย 9, อ.เมือง"></div>
+  <div class="f"><label for="fMap">ปักหมุด</label>
+   <div class="row"><input class="in" id="fMap" style="flex:1 1 220px;width:auto" maxlength="500" placeholder="วางลิงก์ Google Maps หรือพิกัด 18.79, 98.97"><a class="btn" id="fFind" href="https://www.google.com/maps" target="_blank" rel="noopener">หาใน Maps ↗</a></div>
+   <span class="hint">กด "หาใน Maps" → เลือกสถานที่ → แชร์ → คัดลอกลิงก์ แล้ววางกลับมาที่ช่องนี้</span></div>
+  <div class="f"><span class="lb">ให้คะแนน</span><div class="rate" id="fRate"></div></div>
+  <div class="f"><span class="lb">จะไปซ้ำไหม</span><div class="rv" id="fRev"><button type="button" data-v="yes" aria-pressed="false">♡ ไปซ้ำแน่นอน</button><button type="button" data-v="no" aria-pressed="false">✕ ไม่ไปซ้ำ</button></div></div>
+  <div class="two">
+   <div class="f"><label for="fHl" id="lHl">เมนูเด็ด</label><input class="in" id="fHl" maxlength="160"></div>
+   <div class="f"><label for="fCost" id="lCost">ค่าใช้จ่าย (บาท)</label><input class="in" id="fCost" type="number" inputmode="numeric" min="0" step="1"></div>
+  </div>
+  <div class="f"><label for="fCap">แคปชัน / รีวิว</label><textarea class="in" id="fCap" maxlength="2000" placeholder="บรรยากาศ ความประทับใจ ข้อควรรู้…"></textarea></div>
+  <p class="err" id="fErr"></p>
+  <div class="acts"><button type="button" class="btn" data-cclose>ยกเลิก</button><button type="submit" class="btn p" id="saveBtn">แชร์ลงสมุด</button></div>
+ </form>
+</div>
+
+<div class="ovl" id="detail" role="dialog" aria-modal="true" aria-label="รายละเอียดโพสต์"><div class="sheet" id="dBody"></div></div>
+<div class="ovl" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><div class="sheet cf"><h2 id="cfT"></h2><p id="cfM"></p><div class="acts"><button class="btn" id="cfNo">ยกเลิก</button><button class="btn p" id="cfYes">ตกลง</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const face=(e,m)=>'<circle cx="'+(16-e)+'" cy="'+m+'" r="1.3" fill="#3f3552"/><circle cx="'+(16+e)+'" cy="'+m+'" r="1.3" fill="#3f3552"/><path d="M14.6 '+(m+2.4)+'q1.4 1.2 2.8 0" fill="none" stroke="#3f3552" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="'+(16-e-2.6)+'" cy="'+(m+2)+'" rx="1.6" ry="1" fill="#ff9fbd"/><ellipse cx="'+(16+e+2.6)+'" cy="'+(m+2)+'" rx="1.6" ry="1" fill="#ff9fbd"/>';
+const ICON={
+ stay:'<svg viewBox="0 0 32 32"><path d="M5 27V8" stroke="#7a68d8" stroke-width="2.4" stroke-linecap="round"/><path d="M27 27v-6" stroke="#7a68d8" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="14" width="22" height="9" rx="4" fill="#c9b8ff"/><rect x="6.5" y="11" width="9" height="7" rx="3.5" fill="#fff" stroke="#b3a0f5"/><path d="M20 4h4l-4 4h4" fill="none" stroke="#7a68d8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 14.5q1 .8 2 0" fill="none" stroke="#3f3552" stroke-width="1.2" stroke-linecap="round"/></svg>',
+ visit:'<svg viewBox="0 0 32 32"><circle cx="24" cy="8" r="3.8" fill="#ffd59e"/><path d="M2 28l9.5-15 5 7 4.5-5.5L30 28z" fill="#a8e6cf"/><path d="M11.5 13l-3.2 5 1.7-.7 1.5 1 1.5-1 1.6.6z" fill="#fff"/>'+face(2.6,21.5)+'</svg>',
+ savory:'<svg viewBox="0 0 32 32"><path d="M20 2.5l-5 10M25 4l-7.5 9" stroke="#e58a7f" stroke-width="2" stroke-linecap="round"/><path d="M8 13q2-3 4 0t4 0 4 0 4 0" fill="none" stroke="#ffe08a" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 14.5h25a12.5 12.5 0 0 1-25 0z" fill="#ffb8b0"/>'+face(3,19)+'</svg>',
+ dessert:'<svg viewBox="0 0 32 32"><path d="M8 18h16l-2.3 9.6a2 2 0 0 1-2 1.4h-7.4a2 2 0 0 1-2-1.4z" fill="#ffd3b8"/><path d="M12.5 19.5l.8 8M16 19.5v8M19.5 19.5l-.8 8" stroke="#f2b48f" stroke-width="1.2" stroke-linecap="round"/><path d="M6.5 18.5c-1.6-3.8 1.8-6.6 4.2-6 .6-3.6 4.2-5 6.6-3.4 2.6-1.4 6.6.6 6 4.2 2.6.6 3.4 4 1.6 5.2z" fill="#ffc2d6"/><circle cx="17" cy="6.2" r="2.3" fill="#ff86a8"/><path d="M17 4c.4-1.4 1.4-2 2.6-2" stroke="#7cc79a" stroke-width="1.3" fill="none" stroke-linecap="round"/>'+face(2.8,13.6)+'</svg>'};
+const ALLICON='<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#bfe3ff"/><path d="M8 11c3 0 4 3 7 2s2-5 5-4M10 22c2-2 4-1 6-2s3-4 7-3" fill="none" stroke="#8fd4a8" stroke-width="3.2" stroke-linecap="round"/>'+face(3.5,15)+'</svg>';
+const CAT={stay:{th:'ที่พัก',c:'#ece6ff',d:'#b3a0f5',hl:'ห้อง/จุดเด่น',cost:'ราคาต่อคืน (บาท)',hlp:'เช่น ห้องวิวแม่น้ำ อาหารเช้าดี'},
+ visit:{th:'ที่เที่ยว',c:'#ddf6e6',d:'#8fd4a8',hl:'ไฮไลต์/กิจกรรม',cost:'ค่าเข้า/ค่าใช้จ่าย (บาท)',hlp:'เช่น ดำน้ำตื้น ไนท์ซาฟารี'},
+ savory:{th:'อาหารคาว',c:'#ffe4e1',d:'#ffa99f',hl:'เมนูเด็ด',cost:'ค่าใช้จ่าย (บาท)',hlp:'เช่น ข้าวซอยไก่ ต้มยำ'},
+ dessert:{th:'ของหวาน',c:'#ffe6ef',d:'#ffb3c7',hl:'เมนูที่สั่ง',cost:'ค่าใช้จ่าย (บาท)',hlp:'เช่น บิงซูมะม่วง ครัวซองต์'}};
+const TAGS={stay:['โรงแรม','รีสอร์ต','โฮมสเตย์','พูลวิลล่า','โฮสเทล','แคมป์ปิ้ง'],
+ visit:['ทะเล','ภูเขา','สวน','สวนสัตว์','น้ำตก','วัด','ตลาด','พิพิธภัณฑ์','จุดชมวิว','สวนสนุก'],
+ savory:['ร้านอาหาร','สตรีทฟู้ด','ซีฟู้ด','ปิ้งย่าง','บุฟเฟต์','ก๋วยเตี๋ยว','อาหารญี่ปุ่น'],
+ dessert:['คาเฟ่','เบเกอรี่','ไอศกรีม','บิงซู','ขนมไทย','ชานม']};
+const OLD={hotel:['stay','โรงแรม'],cafe:['dessert','คาเฟ่'],zoo:['visit','สวนสัตว์'],food:['savory','ร้านอาหาร'],sea:['visit','ทะเล'],garden:['visit','สวน']};
+const cleanTags=a=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string').map(x=>x.trim().replace(/^#/,'')).filter(Boolean))].slice(0,8):[];
+const norm=p=>{if(OLD[p.cat]){const[c,t]=OLD[p.cat];return Object.assign({},p,{cat:c,tags:cleanTags([t].concat(p.tags||[]))})}return Object.assign({},p,{cat:CAT[p.cat]?p.cat:'visit',tags:cleanTags(p.tags)})};
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8c.4 0 .7.2.9.6l2.3 4.7 5.1.8c.9.1 1.2 1.2.6 1.8l-3.7 3.6.9 5.1c.2.9-.8 1.5-1.5 1.1L12 18.1l-4.6 2.4c-.8.4-1.7-.2-1.5-1.1l.9-5.1-3.7-3.6c-.7-.6-.3-1.7.6-1.8l5.1-.8 2.3-4.7c.2-.4.5-.6.9-.6z"/></svg>';
+const PIN='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5a6 6 0 0 0-6 6c0 4.4 6 11 6 11s6-6.6 6-11a6 6 0 0 0-6-6zm0 8.3a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>';
+const PLAY='<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+const REG=[['ภาคเหนือ','เชียงใหม่ เชียงราย ลำปาง ลำพูน แม่ฮ่องสอน น่าน พะเยา แพร่ อุตรดิตถ์ ตาก สุโขทัย พิษณุโลก พิจิตร กำแพงเพชร เพชรบูรณ์ นครสวรรค์ อุทัยธานี'],
+ ['ภาคอีสาน','ขอนแก่น อุดรธานี นครราชสีมา บุรีรัมย์ สุรินทร์ ศรีสะเกษ อุบลราชธานี ยโสธร อำนาจเจริญ มุกดาหาร นครพนม สกลนคร หนองคาย บึงกาฬ เลย หนองบัวลำภู ชัยภูมิ กาฬสินธุ์ มหาสารคาม ร้อยเอ็ด'],
+ ['ภาคกลาง','กรุงเทพมหานคร นนทบุรี ปทุมธานี สมุทรปราการ สมุทรสาคร สมุทรสงคราม นครปฐม พระนครศรีอยุธยา อ่างทอง ลพบุรี สิงห์บุรี ชัยนาท สระบุรี นครนายก สุพรรณบุรี'],
+ ['ภาคตะวันออก','ชลบุรี ระยอง จันทบุรี ตราด ฉะเชิงเทรา ปราจีนบุรี สระแก้ว'],
+ ['ภาคตะวันตก','กาญจนบุรี ราชบุรี เพชรบุรี ประจวบคีรีขันธ์'],
+ ['ภาคใต้','ชุมพร ระนอง สุราษฎร์ธานี พังงา ภูเก็ต กระบี่ นครศรีธรรมราช ตรัง พัทลุง สตูล สงขลา ปัตตานี ยะลา นราธิวาส'],
+ ['อื่น ๆ','ต่างประเทศ']].map(([r,s])=>[r,s.split(' ')]);
+const PROVS=REG.flatMap(r=>r[1]);
+const REGOF={};REG.forEach(([r,l])=>l.forEach(x=>REGOF[x]=r));
+const ALIAS={'กทม':'กรุงเทพมหานคร','กรุงเทพ':'กรุงเทพมหานคร','bangkok':'กรุงเทพมหานคร','อยุธยา':'พระนครศรีอยุธยา','โคราช':'นครราชสีมา','หัวหิน':'ประจวบคีรีขันธ์','พัทยา':'ชลบุรี','เกาะสมุย':'สุราษฎร์ธานี','หาดใหญ่':'สงขลา'};
+const provOf=p=>{if(p.prov&&PROVS.includes(p.prov))return p.prov;const l=(p.loc||'').toLowerCase();for(const k in ALIAS)if(l.includes(k))return ALIAS[k];return PROVS.find(x=>l.includes(x))||''};
+const matchProv=v=>{v=v.trim().toLowerCase();if(!v)return[];if(ALIAS[v])return[ALIAS[v]];return PROVS.filter(x=>x.includes(v)||Object.keys(ALIAS).some(k=>ALIAS[k]===x&&k.startsWith(v)))};
+const mapUrl=p=>{if(typeof p.map==='string'&&/^https:\/\/\S+$/.test(p.map))return p.map;const pv=provOf(p);return'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([p.name,p.loc,pv==='ต่างประเทศ'?'':pv].filter(Boolean).join(' '))};
+const normMap=v=>{v=v.trim();if(!v)return'';const m=v.match(/^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/);
+ if(m&&Math.abs(+m[1])<=90&&Math.abs(+m[2])<=180)return'https://www.google.com/maps?q='+m[1]+','+m[2];return/^https:\/\/\S+$/.test(v)?v:null};
+const SAMPLE=[
+ {id:'s1',cat:'dessert',tags:['คาเฟ่','เบเกอรี่'],name:'Slow Bar Coffee',prov:'เชียงใหม่',loc:'นิมมาน',date:'2026-11-22',rating:5,revisit:'yes',hl:'Dirty กับครัวซองต์อัลมอนด์',cost:240,caption:'ไปเช้าวันเสาร์ คนยังไม่เยอะ โต๊ะริมหน้าต่างแสงสวย กาแฟเข้มกำลังดี'},
+ {id:'s2',cat:'visit',tags:['สวนสัตว์'],name:'สวนสัตว์เปิดเขาเขียว',prov:'ชลบุรี',loc:'ศรีราชา',date:'2026-10-14',rating:4,revisit:'yes',hl:'ไนท์ซาฟารี และโซนฮิปโป',cost:150,caption:'กว้างมาก ควรเช่ารถกอล์ฟ เตรียมน้ำไปเยอะ ๆ'},
+ {id:'s3',cat:'stay',tags:['รีสอร์ต','ริมน้ำ'],name:'บ้านริมน้ำ รีสอร์ต',prov:'สมุทรสงคราม',loc:'อัมพวา',date:'2026-09-03',rating:2,revisit:'no',hl:'ห้องติดคลอง',cost:1800,caption:'วิวดีแต่ห้องอับชื้น เสียงเรือดังทั้งคืน'}];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const thDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})};
+const URLS={};
+const src=p=>p&&p.a?'/_blob/'+encodeURIComponent(p.a):p&&p.l?(URLS[p.l]||''):(p&&typeof p.d==='string'&&p.d.startsWith('data:image/')?p.d:'');
+/* local media store (IndexedDB) for when the page runs without sync */
+let idbP=null;
+const idb=()=>idbP||(idbP=new Promise((ok,no)=>{try{const r=indexedDB.open('tlog-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+const idbDo=(mode,fn)=>idb().then(d=>new Promise((ok,no)=>{const t=d.transaction('m',mode),q=fn(t.objectStore('m'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)}));
+const mPut=async blob=>{const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await idbDo('readwrite',s=>s.put(blob,id));URLS[id]=URL.createObjectURL(blob);return id};
+const mLoad=async id=>{if(URLS[id])return;const b=await idbDo('readonly',s=>s.get(id));if(b)URLS[id]=URL.createObjectURL(b)};
+const mDel=id=>idbDo('readwrite',s=>s.delete(id)).catch(()=>{});
+const media=(x,cls)=>x.v?'<video '+(cls||'controls')+' playsinline preload="metadata" src="'+esc(src(x))+'#t=0.1"></video>':'<img loading="lazy" alt="" src="'+esc(src(x))+'">';
+const stars=n=>'<span class="stars" aria-label="'+n+' ดาว">'+[1,2,3,4,5].map(i=>i<=n?STAR:'<span style="color:#f3dbe6;display:inline-flex">'+STAR+'</span>').join('')+'</span>';
+let pref={};try{pref=JSON.parse(localStorage.getItem('tlog.pref')||'{}')}catch(e){}
+const S={posts:[],cat:'all',tag:'all',prov:'all',rev:pref.rev||'all',q:'',sort:pref.sort||'new',view:pref.view||'grid',mode:'loading'};
+const savePref=()=>{try{localStorage.setItem('tlog.pref',JSON.stringify({rev:S.rev,sort:S.sort,view:S.view}))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)};
+
+/* ---------- storage ---------- */
+let col=null,assets=null;
+const LK='tlog.posts';
+async function useLocal(why){S.mode='local';try{S.posts=JSON.parse(localStorage.getItem(LK)||'[]').map(norm)}catch(e){S.posts=[]}
+ $('#sync').textContent=why||'ข้อมูล รูป และวิดีโอเก็บในเครื่องนี้ · กด "สำรองข้อมูล" เป็นระยะกันหาย';render();
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ const ids=S.posts.flatMap(p=>(p.photos||[]).filter(x=>x.l).map(x=>x.l));
+ if(ids.length){await Promise.all(ids.map(id=>mLoad(id).catch(()=>{})));render()}}
+function writeLocal(){try{localStorage.setItem(LK,JSON.stringify(S.posts));return true}catch(e){toast('พื้นที่เบราว์เซอร์เต็ม ลองลดจำนวนรูป');return false}}
+async function initStore(){
+ if(!window.claude||!window.claude.use){useLocal();return}
+ const slow=setTimeout(()=>{$('#sync').textContent='ยังเชื่อมต่อไม่ได้ กำลังลองต่อ…'},10000);
+ try{
+  const db=await window.claude.use('db');const user=await window.claude.use('user');
+  if(!db||!user){clearTimeout(slow);useLocal();return}
+  const uid=await user.id();
+  col=db.collection('data/users/'+uid);
+  try{assets=await window.claude.use('assets')}catch(e){assets=null}
+  col.onSnapshot(snap=>{clearTimeout(slow);S.mode='db';S.posts=snap.docs.map(d=>norm(Object.assign({},d.data(),{id:d.id})));
+   $('#sync').textContent='ซิงก์อัตโนมัติ · เห็นเฉพาะคุณคนเดียว';render()},
+   err=>{clearTimeout(slow);$('#sync').textContent='โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้า'});
+ }catch(e){clearTimeout(slow);useLocal()}
+}
+async function putPost(p){
+ if(S.mode==='db'){const{id,...rest}=p;await col.doc(id).set(rest)}
+ else{const i=S.posts.findIndex(x=>x.id===p.id);const old=i>=0?S.posts[i]:null;if(i>=0)S.posts[i]=p;else S.posts.push(p);
+  if(!writeLocal()){if(old)S.posts[i]=old;else S.posts.pop();throw new Error('full')}render()}
+}
+async function delPost(p){
+ if(S.mode==='db'){await col.doc(p.id).delete();if(assets)for(const ph of p.photos||[])if(ph.a)assets.delete(ph.a).catch(()=>{})}
+ else{S.posts=S.posts.filter(x=>x.id!==p.id);writeLocal();render();for(const ph of p.photos||[])if(ph.l)mDel(ph.l)}
+}
+async function shrink(file,max){
+ const url=URL.createObjectURL(file);
+ try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}
+ finally{URL.revokeObjectURL(url)}
+}
+async function storeMedia(file){
+ const isV=(file.type||'').startsWith('video/');
+ const online=S.mode==='db'&&assets;
+ if(isV){
+  if(online){if(file.size>32*1024*1024)throw new Error('วิดีโอใหญ่เกิน 32 MB ลองตัดให้สั้นลง');const r=await assets.upload(file);return{a:r.id,v:1}}
+  if(file.size>200*1024*1024)throw new Error('วิดีโอใหญ่เกิน 200 MB ลองตัดให้สั้นลง');
+  try{return{l:await mPut(file),v:1}}catch(e){throw new Error('เครื่องนี้เก็บวิดีโอไม่ได้ (พื้นที่เต็มหรือโหมดไม่ระบุตัวตน)')}}
+ if(online){const c=await shrink(file,1440);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const r=await assets.upload(b);return{a:r.id}}
+ const c=await shrink(file,1440);
+ try{const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return{l:await mPut(b)}}
+ catch(e){const s=await shrink(file,720);return{d:s.toDataURL('image/jpeg',.72)}}
+}
+
+/* ---------- combobox ---------- */
+function combo(box,{items,pick,clearable}){
+ const inp=box.querySelector('input'),ul=box.querySelector('ul'),x=box.querySelector('.cbx');let list=[],at=-1;
+ ul.id=inp.id+'L';inp.setAttribute('role','combobox');inp.setAttribute('aria-controls',ul.id);inp.setAttribute('aria-expanded','false');inp.setAttribute('aria-autocomplete','list');
+ const draw=()=>{const q=inp.value.trim().toLowerCase();const hit=q?matchProv(q):null;
+  list=items().filter(it=>!q||hit.includes(it.v)||it.v.toLowerCase().includes(q)).slice(0,40);at=list.length?0:-1;
+  ul.innerHTML=list.length?list.map((it,i)=>'<li role="option" data-i="'+i+'" aria-selected="'+(i===at)+'">'+esc(it.v)+'<small>'+esc(it.s||'')+'</small></li>').join(''):'<li class="none">ไม่พบจังหวัด</li>';
+  ul.classList.add('on');inp.setAttribute('aria-expanded','true')};
+ const hide=()=>{ul.classList.remove('on');inp.setAttribute('aria-expanded','false')};
+ const choose=i=>{const it=list[i];if(!it)return;inp.value=it.v;hide();sync();pick(it.v)};
+ const sync=()=>{if(x)x.hidden=!(clearable&&inp.value)};
+ inp.addEventListener('focus',()=>{inp.select();draw()});
+ inp.addEventListener('input',()=>{draw();sync();if(!inp.value&&clearable)pick('')});
+ inp.addEventListener('blur',()=>setTimeout(hide,150));
+ inp.addEventListener('keydown',e=>{if(!ul.classList.contains('on')&&e.key==='ArrowDown'){draw();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=Math.max(0,Math.min(list.length-1,at+(e.key==='ArrowDown'?1:-1)));ul.querySelectorAll('li').forEach((li,i)=>li.setAttribute('aria-selected',i===at));ul.children[at]?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&ul.classList.contains('on')&&at>=0){e.preventDefault();choose(at)}
+  else if(e.key==='Escape'&&ul.classList.contains('on')){e.stopPropagation();hide()}});
+ ul.addEventListener('mousedown',e=>e.preventDefault());
+ ul.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)choose(+li.dataset.i)});
+ if(x)x.addEventListener('click',()=>{inp.value='';sync();pick('');inp.focus()});
+ return{set:v=>{inp.value=v||'';sync()}};
+}
+
+/* ---------- render ---------- */
+function shown(){
+ const q=S.q.trim().toLowerCase();
+ let a=S.posts.filter(p=>(S.cat==='all'||p.cat===S.cat)&&(S.tag==='all'||p.tags.includes(S.tag))&&(!q||p.tags.join(' ').toLowerCase().includes(q.replace(/^#/,''))||[p.name,p.loc,provOf(p),p.hl,p.caption,CAT[p.cat]?.th].join(' ').toLowerCase().includes(q))&&(S.prov==='all'||(provOf(p)||'ไม่ระบุจังหวัด')===S.prov)&&(S.rev==='all'||p.revisit===S.rev));
+ const nw=(x,y)=>(y.date||'').localeCompare(x.date||'')||(y.created||0)-(x.created||0),ck=Object.keys(CAT);
+ const by={new:nw,old:(x,y)=>(x.date||'').localeCompare(y.date||''),top:(x,y)=>y.rating-x.rating||nw(x,y),low:(x,y)=>x.rating-y.rating||nw(x,y),
+  cat:(x,y)=>ck.indexOf(x.cat)-ck.indexOf(y.cat)||nw(x,y),prov:(x,y)=>(provOf(x)||'ฮ').localeCompare(provOf(y)||'ฮ','th')||nw(x,y)};
+ return a.sort(by[S.sort]||nw);
+}
+function phBox(p){const c=CAT[p.cat]||CAT.cafe;return'<div class="ph" style="--c:'+c.c+';--d:'+c.d+'"><div>'+(ICON[p.cat]||ALLICON)+'<span>'+esc(p.name)+'</span></div></div>'}
+function tile(p){const ph=p.photos||[],f=ph[0];
+ return'<button class="tile" data-open="'+esc(p.id)+'" aria-label="'+esc(p.name)+'">'+(f?media(f,'muted'):phBox(p))+
+ (ph.some(x=>x.v)?'<span class="badge-tl" title="มีวิดีโอ">'+PLAY+'</span>':ph.length>1?'<span class="badge-tl">'+ph.length+'</span>':'')+
+ '<span class="ov"><span>★ '+(p.rating||0)+'</span><span class="dot" style="background:'+(p.revisit==='yes'?'#7fd6a0':p.revisit==='no'?'#ff8fa3':'#ccc')+'" title="'+(p.revisit==='yes'?'ไปซ้ำ':'ไม่ไปซ้ำ')+'"></span></span></button>'}
+function card(p,sample){const c=CAT[p.cat]||CAT.cafe;const ph=p.photos||[];
+ return'<article class="post" data-id="'+esc(p.id)+'">'+
+ '<div class="ph-h"><span class="ci" style="--c:'+c.c+'">'+(ICON[p.cat]||ALLICON)+'</span><div><div class="t">'+esc(p.name)+'</div><small>'+esc(c.th)+(provOf(p)?' · '+esc(provOf(p)):'')+(p.date?' · '+esc(thDate(p.date)):'')+'</small></div>'+
+ (sample?'':'<div class="more"><button class="ib" data-edit="'+esc(p.id)+'" aria-label="แก้ไข"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg></button><button class="ib" data-del="'+esc(p.id)+'" aria-label="ลบ"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/></svg></button></div>')+'</div>'+
+ '<div class="car">'+(ph.length?'<div class="track">'+ph.map(x=>media(x)).join('')+'</div>'+
+  (ph.length>1?'<span class="cnt">1/'+ph.length+'</span><button class="nav l" data-step="-1" aria-label="ก่อนหน้า">‹</button><button class="nav r" data-step="1" aria-label="ถัดไป">›</button><div class="dots">'+ph.map((_,i)=>'<i class="'+(i?'':'on')+'"></i>').join('')+'</div>':'')
+  :'<div class="track">'+phBox(p)+'</div>')+'</div>'+
+ '<div class="pb"><div class="meta">'+stars(p.rating||0)+(p.revisit?'<span class="badge '+(p.revisit==='yes'?'yes':'no')+'">'+(p.revisit==='yes'?'♡ ไปซ้ำ':'✕ ไม่ไปซ้ำ')+'</span>':'')+
+ (p.cost?'<span class="cost">฿'+Number(p.cost).toLocaleString('th-TH')+(p.cat==='hotel'?'/คืน':'')+'</span>':'')+'</div>'+
+ '<div class="where">'+PIN+'<span>'+esc([p.loc,provOf(p)].filter(Boolean).join(', ')||'ยังไม่ได้ระบุที่ตั้ง')+'</span> · <a href="'+esc(mapUrl(p))+'" target="_blank" rel="noopener">'+(mapUrl(p)===p.map?'เปิดหมุด ↗':'ค้นใน Maps ↗')+'</a></div>'+
+ (p.tags&&p.tags.length?'<div class="tags">'+p.tags.map(t=>sample?'<span class="tg">#'+esc(t)+'</span>':'<button class="tg" data-tagcat="'+esc(p.cat)+'" data-tag="'+esc(t)+'">#'+esc(t)+'</button>').join('')+'</div>':'')+
+ (p.hl?'<div class="hlt"><b>'+esc(c.hl)+':</b> '+esc(p.hl)+'</div>':'')+(p.caption?'<p class="cap">'+esc(p.caption)+'</p>':'')+'</div></article>'}
+let pc={};
+function render(){
+ const P=S.posts,n=P.length;
+ $('#sPosts').textContent=n;
+ $('#sAvg').textContent=n?(P.reduce((s,p)=>s+(p.rating||0),0)/n).toFixed(1):'–';
+ const rv=P.filter(p=>p.revisit);$('#sRev').textContent=rv.length?Math.round(rv.filter(p=>p.revisit==='yes').length/rv.length*100)+'%':'–';
+ $('#hl').innerHTML=[['all','ทั้งหมด','#e3f2ff',ALLICON,n]].concat(Object.entries(CAT).map(([k,c])=>[k,c.th,c.c,ICON[k],P.filter(p=>p.cat===k).length]))
+  .map(([k,t,c,ic,m])=>'<button data-cat="'+k+'" aria-pressed="'+(S.cat===k)+'"><span class="r"><i style="--c:'+c+'">'+ic+'</i></span>'+t+'<small>'+m+'</small></button>').join('');
+ document.querySelectorAll('#rev button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.rev));
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+ $('#sort').value=S.sort;
+ $('#tCat').innerHTML='<option value="all">ทุกหมวด ('+n+')</option>'+Object.entries(CAT).map(([k,c])=>'<option value="'+k+'">'+c.th+' ('+P.filter(p=>p.cat===k).length+')</option>').join('');$('#tCat').value=S.cat;
+ const tc={};P.filter(p=>S.cat==='all'||p.cat===S.cat).forEach(p=>p.tags.forEach(t=>tc[t]=(tc[t]||0)+1));
+ if(S.tag!=='all'&&!tc[S.tag])S.tag='all';
+ const tl=Object.entries(tc).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'th'));
+ $('#tagRow').innerHTML=S.cat!=='all'&&tl.length?'<span class="tlb">แท็กใน'+esc(CAT[S.cat].th)+'</span><button data-tagf="all" aria-pressed="'+(S.tag==='all')+'">ทั้งหมด</button>'+tl.map(([t,m])=>'<button data-tagf="'+esc(t)+'" aria-pressed="'+(S.tag===t)+'">#'+esc(t)+' <b>'+m+'</b></button>').join(''):'';
+ pc={};P.forEach(p=>{const v=provOf(p)||'ไม่ระบุจังหวัด';pc[v]=(pc[v]||0)+1});
+ if(S.prov!=='all'&&!pc[S.prov])S.prov='all';
+ tProv.set(S.prov==='all'?'':S.prov);
+ const pl=Object.entries(pc).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'th'));
+ $('#pv').innerHTML=pl.length>1||S.prov!=='all'?pl.map(([k,m])=>'<button data-prov="'+esc(k)+'" aria-pressed="'+(S.prov===k)+'">'+PIN+esc(k)+' <b>'+m+'</b></button>').join(''):'';
+ if(S.prov!=='all'){const ps=P.filter(p=>(provOf(p)||'ไม่ระบุจังหวัด')===S.prov);
+  $('#pvSum').innerHTML='<div><h3>'+esc(S.prov)+'</h3><p>ไปมาแล้ว '+ps.length+' ที่ — '+Object.entries(CAT).map(([k,c])=>[c.th,ps.filter(p=>p.cat===k).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(' · ')+' · อยากไปซ้ำ '+ps.filter(p=>p.revisit==='yes').length+' ที่</p></div><button data-prov="all">ดูทุกจังหวัด</button>'}
+ else $('#pvSum').innerHTML='';
+ const L=$('#list');
+ if(S.mode==='loading'){L.className='feed';L.innerHTML='<p class="sample">กำลังโหลดสมุดของคุณ…</p>';return}
+ if(!n){L.className='feed';L.innerHTML='<div class="empty">'+$('.ava svg').outerHTML+'<h2>เริ่มสมุดเที่ยวเล่มแรก</h2><p>ถ่ายรูป ถ่ายคลิป ให้ดาว และบอกตัวเองว่าจะกลับไปอีกไหม</p><button class="btn p" data-new>+ บันทึกที่แรก</button></div><p class="sample">ตัวอย่างหน้าตาโพสต์ — จะหายไปเมื่อบันทึกโพสต์แรก</p>'+SAMPLE.map(p=>card(p,true)).join('');return}
+ const a=shown();
+ if(!a.length){L.className='feed';L.innerHTML='<div class="empty"><h2>ไม่พบโพสต์</h2><p>ลองเปลี่ยนคำค้นหรือตัวกรอง</p></div>';return}
+ L.className=S.view;
+ if(S.sort==='tag'){const g={};a.forEach(p=>(p.tags.length?p.tags:['ไม่มีแท็ก']).forEach(t=>{if(S.tag==='all'||t===S.tag)(g[t]=g[t]||[]).push(p)}));
+  L.innerHTML=Object.entries(g).sort((x,y)=>y[1].length-x[1].length||x[0].localeCompare(y[0],'th')).map(([t,ps])=>'<div class="gh"><i></i>#'+esc(t)+' <small>'+ps.length+' ที่</small></div>'+ps.map(p=>S.view==='grid'?tile(p):card(p)).join('')).join('');return}
+ const gk=S.sort==='cat'?p=>p.cat:S.sort==='prov'?p=>provOf(p)||'ไม่ระบุจังหวัด':null;let last=null;
+ L.innerHTML=a.map(p=>{let h='';if(gk){const k=gk(p);if(k!==last){last=k;const m=a.filter(x=>gk(x)===k).length;const cc=S.sort==='cat'?CAT[k]:null;
+   h='<div class="gh" style="--c:'+(cc?cc.c:'#ffe0ea')+';--d:'+(cc?cc.d:'#ffadc8')+'"><i></i>'+esc(cc?cc.th:k)+' <small>'+m+' ที่</small></div>'}}
+  return h+(S.view==='grid'?tile(p):card(p))}).join('');
+}
+const tProv=combo($('#tProvBox'),{clearable:true,items:()=>Object.entries(pc).sort((x,y)=>y[1]-x[1]).map(([k,m])=>({v:k,s:m+' ที่'})),pick:v=>{S.prov=v&&pc[v]?v:'all';render()}});
+
+/* ---------- composer ---------- */
+const F={cat:'visit',tags:[],rating:0,revisit:'',photos:[],id:null,created:0};let busy=0,snap0='';
+const fProv=combo($('#fProvBox'),{clearable:true,items:()=>PROVS.map(x=>({v:x,s:REGOF[x]})),pick:()=>findLink()});
+const formSnap=()=>JSON.stringify([F.cat,F.tags.join('|'),F.rating,F.revisit,F.photos.length,...['#fName','#fProv','#fLoc','#fMap','#fDate','#fHl','#fCost','#fCap'].map(s=>$(s).value)]);
+function drawForm(){
+ $('#fCat').innerHTML=Object.entries(CAT).map(([k,c])=>'<button type="button" data-k="'+k+'" style="--c:'+c.c+';--d:'+c.d+'" aria-pressed="'+(F.cat===k)+'">'+ICON[k]+c.th+'</button>').join('');
+ $('#fRate').innerHTML=[1,2,3,4,5].map(i=>'<button type="button" data-r="'+i+'" class="'+(i<=F.rating?'on':'')+'" aria-label="'+i+' ดาว">'+STAR+'</button>').join('');
+ document.querySelectorAll('#fRev button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.revisit));
+ const used=new Set();S.posts.filter(p=>p.cat===F.cat).forEach(p=>p.tags.forEach(t=>used.add(t)));
+ const opts=[...new Set([...TAGS[F.cat],...used,...F.tags])];
+ $('#fTags').innerHTML=opts.map(t=>'<button type="button" data-tg="'+esc(t)+'" aria-pressed="'+F.tags.includes(t)+'">#'+esc(t)+'</button>').join('');
+ const c=CAT[F.cat];$('#lHl').textContent=c.hl;$('#fHl').placeholder=c.hlp;$('#lCost').textContent=c.cost;
+ $('#pics').innerHTML=F.photos.map((p,i)=>'<div class="pic">'+(p.v?'<video muted playsinline preload="metadata" src="'+esc(src(p))+'#t=0.1"></video><span class="vt">วิดีโอ</span>':'<img alt="" src="'+esc(src(p))+'">')+'<button type="button" data-rm="'+i+'" aria-label="เอาออก">×</button></div>').join('')+
+  (F.photos.length<10?'<label class="add">'+(busy?'กำลังอัปโหลด…':'+ รูป / วิดีโอ')+'<input type="file" accept="image/*,video/*" multiple id="fFile"'+(busy?' disabled':'')+'></label>':'');
+}
+function addTag(){const i=$('#fTagIn'),t=i.value.trim().replace(/^#/,'').replace(/\s+/g,' ');if(!t)return;if(!F.tags.includes(t)){if(F.tags.length>=8){toast('ใส่แท็กได้สูงสุด 8 อัน');return}F.tags.push(t)}i.value='';drawForm();i.focus()}
+$('#fTagIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTag()}});
+function findLink(){const pv=$('#fProv').value.trim();$('#fFind').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([$('#fName').value.trim(),$('#fLoc').value.trim(),pv==='ต่างประเทศ'?'':pv].filter(Boolean).join(' '))}
+['#fName','#fLoc','#fProv'].forEach(s=>$(s).addEventListener('input',findLink));
+function openForm(p){
+ Object.assign(F,p?{cat:p.cat,tags:[...(p.tags||[])],rating:p.rating||0,revisit:p.revisit||'',photos:[...(p.photos||[])],id:p.id,created:p.created||Date.now()}:{cat:S.cat!=='all'?S.cat:'visit',tags:S.tag!=='all'?[S.tag]:[],rating:0,revisit:'',photos:[],id:null,created:0});
+ $('#fName').value=p?.name||'';$('#fLoc').value=p?.loc||'';fProv.set(p?provOf(p):(PROVS.includes(S.prov)?S.prov:''));$('#fMap').value=p?.map||'';
+ $('#fDate').value=p?.date||today();$('#fHl').value=p?.hl||'';$('#fCost').value=p?.cost??'';$('#fCap').value=p?.caption||'';
+ $('#cTitle').textContent=p?'แก้ไขโพสต์':'บันทึกที่เที่ยวใหม่';$('#saveBtn').textContent=p?'บันทึกการแก้ไข':'แชร์ลงสมุด';$('#fErr').textContent='';
+ findLink();drawForm();$('#detail').classList.remove('on');$('#compose').classList.add('on');snap0=formSnap();
+}
+let askRes=null;
+function ask(t,m,ok){$('#cfT').textContent=t;$('#cfM').textContent=m;$('#cfYes').textContent=ok;$('#confirm').classList.add('on');$('#cfNo').focus();return new Promise(r=>askRes=r)}
+function answer(v){$('#confirm').classList.remove('on');const r=askRes;askRes=null;if(r)r(v)}
+async function closeCompose(){if(busy){toast('รอให้อัปโหลดเสร็จก่อนนะ');return}
+ if(formSnap()!==snap0&&!await ask('ทิ้งโพสต์นี้?','สิ่งที่พิมพ์ไว้จะหายไป','ทิ้ง'))return;
+ $('#compose').classList.remove('on')}
+$('#form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.matches('[data-cclose]'))closeCompose();
+ else if(b.dataset.k){const other=new Set(Object.entries(TAGS).filter(([k])=>k!==b.dataset.k).flatMap(x=>x[1]));F.cat=b.dataset.k;F.tags=F.tags.filter(t=>!other.has(t)||TAGS[F.cat].includes(t));drawForm()}
+ else if(b.dataset.tg){const t=b.dataset.tg;if(F.tags.includes(t))F.tags=F.tags.filter(x=>x!==t);else if(F.tags.length<8)F.tags.push(t);else toast('ใส่แท็กได้สูงสุด 8 อัน');drawForm()}
+ else if(b.id==='tAddBtn')addTag();else if(b.dataset.r){F.rating=+b.dataset.r;drawForm()}
+ else if(b.closest('#fRev')){F.revisit=b.dataset.v;drawForm()}else if(b.dataset.rm){F.photos.splice(+b.dataset.rm,1);drawForm()}});
+$('#form').addEventListener('change',async e=>{if(e.target.id!=='fFile')return;
+ const files=[...e.target.files].slice(0,10-F.photos.length);if(!files.length)return;busy=1;drawForm();
+ let k=0;for(const f of files){k++;const isV=(f.type||'').startsWith('video/');
+  $('#upHint').textContent='กำลังอัปโหลด '+k+'/'+files.length+(isV?' (วิดีโออาจใช้เวลาสักพัก)':'')+'…';
+  try{F.photos.push(await storeMedia(f))}catch(err){toast((err&&err.message&&/[ก-๙]/.test(err.message))?err.message:'อัปโหลดไม่สำเร็จ: '+(f.name||'ไฟล์'))}drawForm()}
+ busy=0;$('#upHint').textContent='เลือกได้หลายไฟล์ รวม 10 ชิ้น · วิดีโอไฟล์ละไม่เกิน 32 MB';drawForm()});
+$('#form').addEventListener('submit',async e=>{e.preventDefault();
+ const name=$('#fName').value.trim(),err=$('#fErr');
+ if(!name){err.textContent='ใส่ชื่อสถานที่ก่อนนะ';$('#fName').focus();return}
+ let prov=$('#fProv').value.trim();
+ if(prov&&!PROVS.includes(prov)){const m=matchProv(prov);if(m.length===1){prov=m[0];fProv.set(prov)}else{err.textContent='เลือกจังหวัดจากรายการที่ขึ้นมานะ';$('#fProv').focus();return}}
+ if(!F.rating){err.textContent='ให้คะแนนอย่างน้อย 1 ดาว';return}
+ if(!F.revisit){err.textContent='เลือกว่าจะไปซ้ำหรือไม่ไปซ้ำ';return}
+ if(busy){err.textContent='รอให้อัปโหลดเสร็จก่อน';return}
+ const map=normMap($('#fMap').value);
+ if(map===null){err.textContent='หมุดต้องเป็นลิงก์ที่ขึ้นต้นด้วย https:// หรือพิกัด เช่น 18.79, 98.97';$('#fMap').focus();return}
+ const cost=$('#fCost').value===''?null:Math.max(0,Math.round(+$('#fCost').value));
+ const p={id:F.id||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),cat:F.cat,name,loc:$('#fLoc').value.trim(),prov,map,tags:cleanTags(F.tags),date:$('#fDate').value||today(),
+  rating:F.rating,revisit:F.revisit,hl:$('#fHl').value.trim(),cost,caption:$('#fCap').value.trim(),photos:F.photos,created:F.created||Date.now(),updated:Date.now()};
+ $('#saveBtn').disabled=true;
+ try{await putPost(p);$('#compose').classList.remove('on');toast(F.id?'แก้ไขแล้ว':'บันทึกลงสมุดแล้ว ♡')}catch(x){err.textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง'}
+ $('#saveBtn').disabled=false});
+
+/* ---------- page events ---------- */
+document.addEventListener('click',async e=>{const t=e.target;
+ if(t.id==='detail'){t.classList.remove('on');return}
+ const b=t.closest('button,[data-open]');if(!b||b.closest('#form'))return;
+ if(b.matches('[data-close]'))$('#detail').classList.remove('on');
+ else if(b.id==='newBtn'||b.matches('[data-new]'))openForm();
+ else if(b.dataset.cat){S.cat=b.dataset.cat;S.tag='all';render()}
+ else if(b.dataset.tagf){S.tag=b.dataset.tagf;render()}
+ else if(b.dataset.tag){S.cat=b.dataset.tagcat||'all';S.tag=b.dataset.tag;$('#detail').classList.remove('on');render();$('#hl').scrollIntoView({behavior:'smooth'})}
+ else if(b.dataset.prov){S.prov=S.prov===b.dataset.prov?'all':b.dataset.prov;render()}
+ else if(b.closest('#rev')){S.rev=b.dataset.v;savePref();render()}
+ else if(b.closest('#views')){S.view=b.dataset.v;savePref();render()}
+ else if(b.dataset.open){const p=S.posts.find(x=>x.id===b.dataset.open);if(!p)return;
+  $('#dBody').innerHTML='<div class="sh"><h2>'+esc(CAT[p.cat]?.th||'')+'</h2><button class="ib" data-close aria-label="ปิด"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>'+card(p);
+  $('#detail').classList.add('on');bindTracks()}
+ else if(b.dataset.edit){openForm(S.posts.find(x=>x.id===b.dataset.edit))}
+ else if(b.dataset.del){const p=S.posts.find(x=>x.id===b.dataset.del);
+  if(p&&await ask('ลบโพสต์นี้?','ลบแล้วรูป วิดีโอ และรีวิวของที่นี่จะหายไปถาวร','ลบ')){$('#detail').classList.remove('on');delPost(p).then(()=>toast('ลบแล้ว'),()=>toast('ลบไม่สำเร็จ'))}}
+ else if(b.id==='cfNo')answer(false);
+ else if(b.id==='cfYes')answer(true);
+ else if(b.dataset.step){const tr=b.closest('.car').querySelector('.track');tr.scrollBy({left:tr.clientWidth*+b.dataset.step,behavior:'smooth'})}
+});
+function bindTracks(){document.querySelectorAll('.track').forEach(tr=>{if(tr.dataset.b)return;tr.dataset.b=1;
+ tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth),car=tr.closest('.car');
+  [...tr.children].forEach((el,j)=>{if(j!==i&&el.tagName==='VIDEO'&&!el.paused)el.pause()});
+  car.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',i===j));const c=car.querySelector('.cnt');if(c)c.textContent=(i+1)+'/'+tr.children.length},{passive:true})})}
+new MutationObserver(bindTracks).observe($('#list'),{childList:true});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if($('#confirm').classList.contains('on'))answer(false);else if($('#detail').classList.contains('on'))$('#detail').classList.remove('on');else if($('#compose').classList.contains('on'))closeCompose();return}
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA|SELECT|VIDEO/.test(document.activeElement.tagName)){const tr=document.activeElement.closest?.('.post')?.querySelector('.track')||document.querySelector('#detail.on .track');
+  if(tr)tr.scrollBy({left:tr.clientWidth*(e.key==='ArrowLeft'?-1:1),behavior:'smooth'})}});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
+$('#tCat').addEventListener('change',e=>{S.cat=e.target.value;S.tag='all';render()});
+$('#sort').addEventListener('change',e=>{S.sort=e.target.value;savePref();render()});
+/* ---------- backup / restore ---------- */
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob)});
+const fromB64=async d=>(await fetch(d)).blob();
+$('#bkOut').addEventListener('click',async()=>{
+ if(!S.posts.length){toast('ยังไม่มีโพสต์ให้สำรอง');return}
+ toast('กำลังเตรียมไฟล์สำรอง…');
+ try{const media={};for(const p of S.posts)for(const x of p.photos||[])if(x.l&&!media[x.l]){const b=await idbDo('readonly',st=>st.get(x.l));if(b)media[x.l]=await b64(b)}
+  const blob=new Blob([JSON.stringify({app:'tlog',version:1,exported:new Date().toString(),posts:S.posts,media})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='travel-backup-'+today()+'.json';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('ดาวน์โหลดไฟล์สำรองแล้ว ('+(blob.size/1048576).toFixed(1)+' MB)')}
+ catch(e){toast('สำรองไม่สำเร็จ')}});
+$('#bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());if(d.app!=='tlog'||!Array.isArray(d.posts))throw 0;
+  if(!await ask('นำเข้าไฟล์สำรอง?','มี '+d.posts.length+' โพสต์ในไฟล์ โพสต์ที่ซ้ำกันจะถูกแทนด้วยของในไฟล์','นำเข้า'))return;
+  toast('กำลังนำเข้า…');
+  for(const [id,data] of Object.entries(d.media||{})){if(typeof data==='string'&&/^data:(image|video)\//.test(data)){const b=await fromB64(data);await idbDo('readwrite',st=>st.put(b,id));URLS[id]=URL.createObjectURL(b)}}
+  const map=new Map(S.posts.map(p=>[p.id,p]));d.posts.forEach(p=>{if(p&&typeof p.id==='string'&&typeof p.name==='string')map.set(p.id,norm(p))});
+  S.posts=[...map.values()];writeLocal();render();toast('นำเข้าเรียบร้อย ♡')}
+ catch(err){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของแอปนี้')}});
+/* ---------- install (PWA) ---------- */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#inst').hidden=false});
+$('#inst').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#inst').hidden=true});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();initStore();
+}
+</script>
+</body>
+</html>

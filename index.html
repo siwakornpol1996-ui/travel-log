@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: https://api.github.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>เที่ยวไหนมา</title>
@@ -89,7 +89,7 @@ button.tg:hover{background:#e7e0ff}
   <p class="bio">สมุดเที่ยวส่วนตัว — ที่พัก ที่เที่ยว อาหารคาว ของหวาน ที่เคยไป ให้คะแนนและจดว่าจะกลับไปอีกไหม</p>
   <p class="sync" id="sync">กำลังโหลด…</p>
   <style>.bk{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.bk .btn{min-height:38px;font-size:14px;padding:0 14px}.bk label{cursor:pointer;display:inline-flex;align-items:center}.bk input{display:none}</style>
-  <div class="bk"><button class="btn" id="bkOut" type="button">⤓ สำรองข้อมูล</button><label class="btn" for="bkIn">⤒ นำเข้าไฟล์สำรอง</label><input type="file" id="bkIn" accept=".json,application/json"><button class="btn" id="inst" type="button" hidden>＋ ติดตั้งแอป</button></div>
+  <div class="bk"><button class="btn" id="bkOut" type="button">⤓ สำรองข้อมูล</button><label class="btn" for="bkIn">⤒ นำเข้าไฟล์สำรอง</label><input type="file" id="bkIn" accept=".json,application/json"><button class="btn" id="ghBtn" type="button">⟳ ซิงก์ GitHub</button><button class="btn" id="inst" type="button" hidden>＋ ติดตั้งแอป</button></div>
   <nav class="hl" id="hl" aria-label="หมวดหมู่"></nav>
   <div class="tagrow" id="tagRow" aria-label="แท็ก"></div>
 </main>
@@ -279,6 +279,20 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 <div class="ovl" id="detail" role="dialog" aria-modal="true" aria-label="รายละเอียดโพสต์"><div class="sheet" id="dBody"></div></div>
 <div class="ovl" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><div class="sheet cf"><h2 id="cfT"></h2><p id="cfM"></p><div class="acts"><button class="btn" id="cfNo">ยกเลิก</button><button class="btn p" id="cfYes">ตกลง</button></div></div></div>
+<div class="ovl" id="ghSheet" role="dialog" aria-modal="true" aria-labelledby="ghT"><div class="sheet">
+ <div class="sh"><h2 id="ghT">ซิงก์กับ GitHub</h2><button type="button" class="ib" id="ghX" aria-label="ปิด"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+ <p class="hint" style="font-size:14px;margin:4px 0 0">เก็บโพสต์ รูป และวิดีโอไว้ใน repo <b>ส่วนตัว</b> ของพี่ ใช้ได้หลายเครื่อง รหัส (token) เก็บไว้ในเครื่องนี้เท่านั้น และแอปจะคุยกับ GitHub เท่านั้น</p>
+ <div class="f"><label for="ghRepo">repo สำหรับเก็บข้อมูล (ต้องเป็น Private)</label><input class="in" id="ghRepo" autocomplete="off" spellcheck="false" value="siwakornpol1996-ui/travel-log-data"></div>
+ <div class="f"><label for="ghTok">Fine-grained token</label><input class="in" id="ghTok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><span class="hint">ใช้เฉพาะ token แบบ Fine-grained ที่เข้าได้แค่ repo นี้</span></div>
+ <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:32px">วิธีสร้าง token (2 นาที)</summary><ol class="hint" style="font-size:14px;padding-left:20px">
+  <li>เปิด github.com → รูปโปรไฟล์ → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
+  <li>ตั้งชื่อ เช่น travel-log-phone และตั้งวันหมดอายุ (แนะนำ 1 ปี)</li>
+  <li>Repository access → <b>Only select repositories</b> → เลือก <b>travel-log-data</b> อันเดียว</li>
+  <li>Permissions → Repository permissions → <b>Contents: Read and write</b> (อย่างอื่นไม่ต้องเปิด)</li>
+  <li>กด Generate แล้วคัดลอกมาวางที่ช่องด้านบน</li></ol></details>
+ <p class="err" id="ghErr"></p><p class="hint" id="ghState"></p>
+ <div class="acts"><button type="button" class="btn" id="ghOff">ยกเลิกการเชื่อมต่อ</button><button type="button" class="btn p" id="ghGo">เชื่อมต่อและซิงก์</button></div>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -350,8 +364,9 @@ async function useLocal(why){S.mode='local';try{S.posts=JSON.parse(localStorage.
  $('#sync').textContent=why||'ข้อมูล รูป และวิดีโอเก็บในเครื่องนี้ · กด "สำรองข้อมูล" เป็นระยะกันหาย';render();
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  const ids=S.posts.flatMap(p=>(p.photos||[]).filter(x=>x.l).map(x=>x.l));
- if(ids.length){await Promise.all(ids.map(id=>mLoad(id).catch(()=>{})));render()}}
-function writeLocal(){try{localStorage.setItem(LK,JSON.stringify(S.posts));return true}catch(e){toast('พื้นที่เบราว์เซอร์เต็ม ลองลดจำนวนรูป');return false}}
+ if(ids.length){await Promise.all(ids.map(id=>mLoad(id).catch(()=>{})));render()}
+ if(gh&&gh.token)sync()}
+function writeLocal(ns){try{localStorage.setItem(LK,JSON.stringify(S.posts));if(!ns)queueSync();return true}catch(e){toast('พื้นที่เบราว์เซอร์เต็ม ลองลดจำนวนรูป');return false}}
 async function initStore(){
  if(!window.claude||!window.claude.use){useLocal();return}
  const slow=setTimeout(()=>{$('#sync').textContent='ยังเชื่อมต่อไม่ได้ กำลังลองต่อ…'},10000);
@@ -373,7 +388,7 @@ async function putPost(p){
 }
 async function delPost(p){
  if(S.mode==='db'){await col.doc(p.id).delete();if(assets)for(const ph of p.photos||[])if(ph.a)assets.delete(ph.a).catch(()=>{})}
- else{S.posts=S.posts.filter(x=>x.id!==p.id);writeLocal();render();for(const ph of p.photos||[])if(ph.l)mDel(ph.l)}
+ else{S.posts=S.posts.filter(x=>x.id!==p.id);tomb[p.id]=Date.now();saveTomb();writeLocal();render();for(const ph of p.photos||[])if(ph.l)mDel(ph.l)}
 }
 async function shrink(file,max){
  const url=URL.createObjectURL(file);
@@ -573,7 +588,7 @@ function bindTracks(){document.querySelectorAll('.track').forEach(tr=>{if(tr.dat
   car.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',i===j));const c=car.querySelector('.cnt');if(c)c.textContent=(i+1)+'/'+tr.children.length},{passive:true})})}
 new MutationObserver(bindTracks).observe($('#list'),{childList:true});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if($('#confirm').classList.contains('on'))answer(false);else if($('#detail').classList.contains('on'))$('#detail').classList.remove('on');else if($('#compose').classList.contains('on'))closeCompose();return}
+ if(e.key==='Escape'){if($('#confirm').classList.contains('on'))answer(false);else if($('#ghSheet').classList.contains('on'))$('#ghSheet').classList.remove('on');else if($('#detail').classList.contains('on'))$('#detail').classList.remove('on');else if($('#compose').classList.contains('on'))closeCompose();return}
  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA|SELECT|VIDEO/.test(document.activeElement.tagName)){const tr=document.activeElement.closest?.('.post')?.querySelector('.track')||document.querySelector('#detail.on .track');
   if(tr)tr.scrollBy({left:tr.clientWidth*(e.key==='ArrowLeft'?-1:1),behavior:'smooth'})}});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
@@ -598,6 +613,99 @@ $('#bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.targe
   const map=new Map(S.posts.map(p=>[p.id,p]));d.posts.forEach(p=>{if(p&&typeof p.id==='string'&&typeof p.name==='string')map.set(p.id,norm(p))});
   S.posts=[...map.values()];writeLocal();render();toast('นำเข้าเรียบร้อย ♡')}
  catch(err){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของแอปนี้')}});
+
+/* ---------- GitHub sync (private data repo) ---------- */
+const GK='tlog.gh',DK='tlog.deleted',API='https://api.github.com';
+let gh=null;try{gh=JSON.parse(localStorage.getItem(GK)||'null')}catch(e){}
+let tomb={};try{tomb=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){}
+const saveTomb=()=>{try{localStorage.setItem(DK,JSON.stringify(tomb))}catch(e){}};
+const saveGh=()=>{try{gh?localStorage.setItem(GK,JSON.stringify(gh)):localStorage.removeItem(GK)}catch(e){}};
+const setSync=t=>{$('#sync').textContent=t};
+const ghPath=p=>API+'/repos/'+encodeURIComponent(gh.owner)+'/'+encodeURIComponent(gh.repo)+'/contents/'+p.split('/').map(encodeURIComponent).join('/');
+const ghReq=(url,opt={},g=gh)=>fetch(url,Object.assign({cache:'no-store',referrerPolicy:'no-referrer'},opt,{headers:Object.assign({'Authorization':'Bearer '+g.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.headers||{})}));
+const u8b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+const strB64=t=>u8b64(new TextEncoder().encode(t));
+const blobB64=async b=>u8b64(new Uint8Array(await b.arrayBuffer()));
+const SAFEID=/^[A-Za-z0-9_-]{1,80}$/;
+async function ghGet(){
+ const r=await ghReq(ghPath('data.json'));
+ if(r.status===404||r.status===409)return{sha:null,d:{posts:[],deleted:{},files:{}}};
+ if(!r.ok)throw r.status;
+ const j=await r.json();let txt;
+ if(j.content&&j.encoding==='base64'){const bin=atob(j.content.replace(/\s/g,''));txt=new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+ else{const rr=await ghReq(ghPath('data.json'),{headers:{Accept:'application/vnd.github.raw+json'}});if(!rr.ok)throw rr.status;txt=await rr.text()}
+ const d=JSON.parse(txt),ok=o=>o&&typeof o==='object'&&!Array.isArray(o);
+ return{sha:j.sha,d:{posts:Array.isArray(d.posts)?d.posts.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'):[],deleted:ok(d.deleted)?d.deleted:{},files:ok(d.files)?d.files:{}}};
+}
+let syncing=false,again=false,qT=null;
+function queueSync(){if(!gh||!gh.token)return;clearTimeout(qT);qT=setTimeout(()=>sync(),2500)}
+async function sync(){
+ if(!gh||!gh.token)return;
+ if(syncing){again=true;return}
+ if(!navigator.onLine){setSync('ออฟไลน์อยู่ · จะซิงก์ให้เมื่อมีเน็ต');return}
+ syncing=true;setSync('กำลังซิงก์กับ GitHub…');let skipped=0;
+ try{
+  for(let attempt=0;attempt<3;attempt++){
+   const{sha,d}=await ghGet();
+   const del=Object.assign({},d.deleted);for(const[k,v]of Object.entries(tomb))if(!(del[k]>=v))del[k]=v;
+   const m=new Map();d.posts.map(norm).forEach(p=>m.set(p.id,p));
+   for(const p of S.posts){const r=m.get(p.id);if(!r||(p.updated||0)>=(r.updated||0))m.set(p.id,p)}
+   for(const[k,t]of Object.entries(del)){const p=m.get(k);if(p&&(p.updated||0)<=t)m.delete(k)}
+   const posts=[...m.values()],files={};
+   for(const[k,f]of Object.entries(d.files))if(SAFEID.test(k)&&f&&typeof f.p==='string'&&/^media\/[A-Za-z0-9_.-]+$/.test(f.p))files[k]=f;
+   const used=new Set(posts.flatMap(p=>(p.photos||[]).filter(x=>x.l&&SAFEID.test(x.l)).map(x=>x.l)));
+   let n=0;
+   for(const id of used){if(files[id])continue;const b=await idbDo('readonly',st=>st.get(id)).catch(()=>null);if(!b)continue;
+    if(b.size>50*1048576){skipped++;continue}
+    setSync('กำลังอัปโหลดไฟล์ '+(++n)+'…');
+    const ext=((b.type||'').split('/')[1]||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',path='media/'+id+'.'+ext;
+    let r=await ghReq(ghPath(path),{method:'PUT',body:JSON.stringify({message:'add media',content:await blobB64(b)})});
+    if(r.status===422){const g=await ghReq(ghPath(path));if(g.ok){const j=await g.json();files[id]={p:path,t:b.type,s:j.sha}}continue}
+    if(!r.ok)throw r.status;const j=await r.json();files[id]={p:path,t:b.type,s:j.content.sha}}
+   n=0;
+   for(const id of used){if(URLS[id])continue;const have=await idbDo('readonly',st=>st.get(id)).catch(()=>null);if(have){URLS[id]=URL.createObjectURL(have);continue}
+    const f=files[id];if(!f)continue;setSync('กำลังดาวน์โหลดไฟล์ '+(++n)+'…');
+    const r=await ghReq(ghPath(f.p),{headers:{Accept:'application/vnd.github.raw+json'}});if(!r.ok)continue;
+    const t=typeof f.t==='string'&&/^(image|video)\/[a-z0-9.+-]+$/i.test(f.t)?f.t:'';
+    const b=new Blob([await r.arrayBuffer()],{type:t});await idbDo('readwrite',st=>st.put(b,id));URLS[id]=URL.createObjectURL(b)}
+   for(const[id,f]of Object.entries(files)){if(used.has(id))continue;
+    if(typeof f.s==='string'){const r=await ghReq(ghPath(f.p),{method:'DELETE',body:JSON.stringify({message:'remove media',sha:f.s})});if(r.ok||r.status===404)delete files[id]}else delete files[id]}
+   const body={message:'sync from app',content:strB64(JSON.stringify({app:'tlog',version:1,posts,deleted:del,files}))};if(sha)body.sha=sha;
+   const r=await ghReq(ghPath('data.json'),{method:'PUT',body:JSON.stringify(body)});
+   if((r.status===409||r.status===422)&&attempt<2)continue;
+   if(!r.ok)throw r.status;
+   S.posts=posts;tomb=del;saveTomb();writeLocal(true);render();
+   gh.last=Date.now();saveGh();
+   setSync('ซิงก์กับ GitHub แล้ว · '+new Date(gh.last).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+(skipped?' · ข้ามวิดีโอที่ใหญ่เกิน 50 MB '+skipped+' ไฟล์':''));
+   break}
+ }catch(e){setSync(e===401?'ซิงก์ไม่ได้: token ใช้ไม่ได้หรือหมดอายุ (กด ⟳ ซิงก์ GitHub เพื่อใส่ใหม่)':e===403||e===404?'ซิงก์ไม่ได้: token ไม่มีสิทธิ์ใน repo นี้':'ซิงก์ไม่สำเร็จ จะลองใหม่ภายหลัง')}
+ syncing=false;if(again){again=false;sync()}
+}
+function ghOpen(){$('#ghErr').textContent='';$('#ghTok').value='';
+ if(gh){$('#ghRepo').value=gh.owner+'/'+gh.repo;$('#ghState').textContent='เชื่อมต่ออยู่กับ '+gh.owner+'/'+gh.repo+(gh.last?' · ซิงก์ล่าสุด '+new Date(gh.last).toLocaleString('th-TH'):'')+' · เว้นช่อง token ว่างไว้ แล้วกดปุ่มเพื่อซิงก์ทันที'}else $('#ghState').textContent='ยังไม่ได้เชื่อมต่อ';
+ $('#ghOff').hidden=!gh;$('#ghSheet').classList.add('on')}
+$('#ghBtn').addEventListener('click',ghOpen);
+$('#ghX').addEventListener('click',()=>$('#ghSheet').classList.remove('on'));
+$('#ghOff').addEventListener('click',async()=>{if(!await ask('ยกเลิกการเชื่อมต่อ?','token จะถูกลบออกจากเครื่องนี้ ข้อมูลในเครื่องและบน GitHub ยังอยู่ครบ','ยกเลิกการเชื่อมต่อ'))return;gh=null;saveGh();$('#ghSheet').classList.remove('on');setSync('ข้อมูล รูป และวิดีโอเก็บในเครื่องนี้ · ไม่ได้ซิงก์');toast('ลบ token ออกจากเครื่องแล้ว')});
+$('#ghGo').addEventListener('click',async()=>{const err=$('#ghErr');err.textContent='';
+ const rp=$('#ghRepo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,''),tk=$('#ghTok').value.trim();
+ if(!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(rp)){err.textContent='ใส่ repo แบบ ชื่อบัญชี/ชื่อrepo';return}
+ if(!tk&&gh&&rp===gh.owner+'/'+gh.repo){$('#ghSheet').classList.remove('on');sync();return}
+ if(/^ghp_|^gho_|^ghu_/.test(tk)){err.textContent='นี่เป็น token แบบ classic ซึ่งเข้าได้ทุก repo ไม่ปลอดภัย ใช้แบบ Fine-grained (ขึ้นต้นด้วย github_pat_) เท่านั้นนะคะ';return}
+ if(!/^github_pat_[A-Za-z0-9_]{20,}$/.test(tk)){err.textContent='token ต้องขึ้นต้นด้วย github_pat_';return}
+ const[owner,repo]=rp.split('/'),cand={owner,repo,token:tk};$('#ghGo').disabled=true;$('#ghState').textContent='กำลังตรวจสอบ…';
+ try{const r=await ghReq(API+'/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo),{},cand);
+  if(r.status===401)throw'token ไม่ถูกต้องหรือหมดอายุ';
+  if(r.status===404||r.status===403)throw'ไม่พบ repo หรือ token นี้ไม่ได้รับสิทธิ์ใน repo นี้';
+  if(!r.ok)throw'เชื่อมต่อ GitHub ไม่สำเร็จ ('+r.status+')';
+  const j=await r.json();
+  if(!j.private)throw'repo นี้เป็น Public ใครก็เห็นข้อมูลได้ ต้องเปลี่ยนเป็น Private ก่อนนะคะ';
+  if(j.permissions&&j.permissions.push===false)throw'token นี้อ่านได้อย่างเดียว ต้องตั้ง Contents: Read and write';
+  gh=cand;saveGh();$('#ghSheet').classList.remove('on');toast('เชื่อมต่อแล้ว กำลังซิงก์…');await sync()}
+ catch(e){err.textContent=typeof e==='string'?e:'เชื่อมต่อไม่สำเร็จ ตรวจเน็ตแล้วลองใหม่';$('#ghState').textContent=''}
+ $('#ghGo').disabled=false});
+addEventListener('online',()=>queueSync());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gh&&(!gh.last||Date.now()-gh.last>60000))queueSync()});
 /* ---------- install (PWA) ---------- */
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#inst').hidden=false});
